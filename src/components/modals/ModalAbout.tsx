@@ -75,10 +75,10 @@ export default function AboutModal({ isOpen, setIsOpen }: { isOpen: boolean; set
 									onClick={() => setIsOpen(false)}
 									className="w-full rounded bg-white py-2 font-semibold text-primary transition-opacity hover:opacity-90"
 								>
-									Awesome!
+									Got it!
 								</button>
 							</div>
-							<p className="text-center text-xs">v2.0.6</p>
+							<p className="text-center text-xs">v2.0.7</p>
 						</div>
 					</motion.div>
 				</motion.div>
