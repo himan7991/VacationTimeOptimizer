@@ -60,7 +60,8 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 							<p className="text-center text-sm font-semibold md:text-base">
 								Vacation Time Optimizer supports over 100 countries! Choose yours below.
 							</p>
-							<div className="grid grid-cols-1 place-items-center items-center gap-2 md:grid-cols-3 md:place-items-start lg:grid-cols-6">
+							{/* On mobile the columns stack into one list, so drop the bottom padding of the very last country */}
+							<div className="grid grid-cols-1 place-items-center items-center gap-2 max-md:[&>div:last-child>button:last-child]:pb-0 md:grid-cols-3 md:place-items-start lg:grid-cols-6">
 								{countryGroups.map((group, i) => (
 									<div className="flex flex-col items-center gap-2 md:items-start" key={i}>
 										{group.map((c, j) => (
