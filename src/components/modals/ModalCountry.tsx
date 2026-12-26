@@ -33,7 +33,7 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					onClick={() => setIsOpen(false)}
-					className="fixed inset-0 z-50 grid cursor-pointer overflow-y-scroll bg-background/30 p-8 backdrop-blur lg:place-items-center"
+					className="fixed inset-0 z-50 grid cursor-pointer overflow-y-scroll bg-background/30 p-8 backdrop-blur lg:place-items-center gap-4"
 				>
 					<motion.div
 						// initial={{ scale: 0 }}
@@ -43,7 +43,7 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 						role="dialog"
 						aria-modal="true"
 						aria-labelledby="country-modal-title"
-						className="relative w-full max-w-7xl cursor-default rounded-lg bg-gradient-to-br from-primary to-primary-dark p-6 text-white shadow-xl"
+						className="relative w-full max-w-7xl cursor-default overflow-x-hidden rounded-lg bg-gradient-to-br from-primary to-primary-dark p-4 text-white shadow-xl"
 					>
 						<FaGlobeEurope className="absolute rotate-12 text-[600px] text-white/5" />
 						<div className="relative z-10 flex flex-col gap-4">
@@ -53,14 +53,14 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 							<h2 id="country-modal-title" className="text-center text-3xl font-bold">
 								Select your country
 							</h2>
-							<p className="text-center font-semibold"> Vacation Time Optimizer supports over 100 countries! Choose yours below </p>
-							<div className="mb-4 grid grid-cols-1 place-items-center items-center gap-2 md:grid-cols-3 md:place-items-start lg:grid-cols-6">
+							<p className="text-center font-semibold text-sm md:text-base"> Vacation Time Optimizer supports over 100 countries! Choose yours below.</p>
+							<div className="grid grid-cols-1 place-items-center items-center gap-2 md:grid-cols-3 md:place-items-start lg:grid-cols-6">
 								{countryGroups.map((group, i) => (
 									<div className="flex flex-col items-center gap-2 md:items-start" key={i}>
 										{group.map((c, j) => (
 											<button
 												type="button"
-												className={`w-fit p-2 text-center: md:text-start leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+												className={`text-center: w-fit p-2 leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:text-start ${
 													c.countryCode === countryCode
 														? 'w-full rounded-md bg-white text-primary-dark outline-double outline-2 outline-primary-light'
 														: ''
@@ -78,24 +78,24 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 									</div>
 								))}
 							</div>
-
-							<div className="flex gap-2">
-								<button
-									onClick={() => setIsOpen(false)}
-									className="w-full rounded bg-white py-2 font-semibold text-primary transition-opacity hover:opacity-90"
-								>
-									Awesome!
-								</button>
-							</div>
-							<p className="text-center text-xs md:text-sm">
-								We&apos;re sorry if you don&apos;t see your country on the list 😔 Vacation Time Optimizer is powered by{' '}
-								<a href="https://date.nager.at/Country/Coverage" className="text-white underline hover:text-primary-light">
-									date.nager
-								</a>{' '}
-								and their API
-							</p>
 						</div>
 					</motion.div>
+
+					<div className="flex gap-2">
+						<button
+							onClick={() => setIsOpen(false)}
+							className="w-full rounded bg-white py-2 font-semibold text-primary transition-opacity hover:opacity-90"
+						>
+							Awesome!
+						</button>
+					</div>
+					<p className="text-center text-xs md:text-sm">
+						We&apos;re sorry if you don&apos;t see your country on the list 😔 Vacation Time Optimizer is powered by{' '}
+						<a href="https://date.nager.at/Country/Coverage" className="text-white underline hover:text-primary-light">
+							date.nager
+						</a>{' '}
+						and their API
+					</p>
 				</motion.div>
 			)}
 		</AnimatePresence>
