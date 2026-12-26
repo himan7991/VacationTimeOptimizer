@@ -5,6 +5,10 @@ import { useAppContext } from '../../context/AppContext'
 
 /**
  * Renders a modal for selecting a country.
+ *
+ * The panel itself never scrolls: it shrinks to fit the screen and only its inner content scrolls.
+ * That keeps the decorative globe fixed in place behind the list and clipped by the panel's
+ * rounded edges, without position: fixed (which would escape the panel's overflow clipping).
  */
 
 export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (arg: boolean) => void }) {
@@ -33,34 +37,36 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					onClick={() => setIsOpen(false)}
-					className="fixed inset-0 z-50 grid cursor-pointer overflow-y-scroll bg-background/30 p-8 backdrop-blur lg:place-items-center gap-4"
+					className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center gap-4 bg-background/30 p-4 backdrop-blur sm:p-8"
 				>
+					{/* Panel: shrinks to fit the screen and clips the globe; it does not scroll itself */}
 					<motion.div
-						// initial={{ scale: 0 }}
-						// animate={{ scale: 1 }}
-						// exit={{ scale: 0, rotate: '0deg' }}
 						onClick={(e) => e.stopPropagation()}
 						role="dialog"
 						aria-modal="true"
 						aria-labelledby="country-modal-title"
-						className="relative w-full max-w-7xl cursor-default overflow-x-hidden rounded-lg bg-gradient-to-br from-primary to-primary-dark p-4 text-white shadow-xl"
+						className="relative flex min-h-0 w-full max-w-7xl cursor-default flex-col overflow-hidden rounded-lg bg-gradient-to-br from-primary to-primary-dark text-white shadow-xl"
 					>
-						<FaGlobeEurope className="absolute rotate-12 text-[600px] text-white/5" />
-						<div className="relative z-10 flex flex-col gap-4">
-							<div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-3xl text-primary">
+						<FaGlobeEurope className="pointer-events-none absolute rotate-12 text-[600px] text-white/5" aria-hidden="true" />
+
+						{/* Only this layer scrolls, so the globe behind it stays put */}
+						<div className="relative z-10 flex min-h-0 flex-col gap-4 overflow-y-auto p-4">
+							<div className="mx-auto grid h-16 w-16 shrink-0 place-items-center rounded-full bg-white text-3xl text-primary">
 								<FaGlobeEurope />
 							</div>
 							<h2 id="country-modal-title" className="text-center text-3xl font-bold">
 								Select your country
 							</h2>
-							<p className="text-center font-semibold text-sm md:text-base"> Vacation Time Optimizer supports over 100 countries! Choose yours below.</p>
+							<p className="text-center text-sm font-semibold md:text-base">
+								Vacation Time Optimizer supports over 100 countries! Choose yours below.
+							</p>
 							<div className="grid grid-cols-1 place-items-center items-center gap-2 md:grid-cols-3 md:place-items-start lg:grid-cols-6">
 								{countryGroups.map((group, i) => (
 									<div className="flex flex-col items-center gap-2 md:items-start" key={i}>
 										{group.map((c, j) => (
 											<button
 												type="button"
-												className={`text-center: w-fit p-2 leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:text-start ${
+												className={`w-fit p-2 text-center leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:text-start ${
 													c.countryCode === countryCode
 														? 'w-full rounded-md bg-white text-primary-dark outline-double outline-2 outline-primary-light'
 														: ''
@@ -81,7 +87,7 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 						</div>
 					</motion.div>
 
-					<div className="flex gap-2">
+					<div className="flex w-full max-w-7xl shrink-0 gap-2">
 						<button
 							onClick={() => setIsOpen(false)}
 							className="w-full rounded bg-white py-2 font-semibold text-primary transition-opacity hover:opacity-90"
@@ -89,8 +95,8 @@ export default function CountryModal({ isOpen, setIsOpen }: { isOpen: boolean; s
 							Awesome!
 						</button>
 					</div>
-					<p className="text-center text-xs md:text-sm">
-						We&apos;re sorry if you don&apos;t see your country on the list 😔 Vacation Time Optimizer is powered by{' '}
+					<p className="max-w-7xl shrink-0 text-center text-xs md:text-sm">
+						We&apos;re sorry if you don&apos;t see your country on the list. Vacation Time Optimizer is powered by{' '}
 						<a href="https://date.nager.at/Country/Coverage" className="text-white underline hover:text-primary-light">
 							date.nager
 						</a>{' '}

@@ -78,7 +78,7 @@ export default function AboutModal({ isOpen, setIsOpen }: { isOpen: boolean; set
 									Got it!
 								</button>
 							</div>
-							<p className="text-center text-xs">v2.0.8</p>
+							<p className="text-center text-xs">v2.0.9</p>
 						</div>
 					</motion.div>
 				</motion.div>
